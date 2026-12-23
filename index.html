@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan TO Matematika Kelas 1–9</title>
+<meta name="claude:search" content="Web latihan try out Matematika kelas 1 SD sampai kelas 9 SMP dengan ribuan variasi soal pilihan ganda, 20 per paket, tentang bilangan, aljabar, geometri, serta data dan peluang. Jawaban langsung dinilai benar atau salah dengan pembahasan dan skor. Tampilan seperti buku petak.">
+<style>
+:root{--bg:#f7fafc;--grid:#dbe7f0;--card:#fff;--ink:#14233b;--blue:#1d4ed8;--ok:#15703f;--okbg:#e3f5ea;--no:#b3261e;--nobg:#fdeceb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a2b;--grid:#1c2b44;--card:#17243a;--ink:#e8eef8;--blue:#8ab0ff;--ok:#7fdca5;--okbg:#14382a;--no:#ffa79f;--nobg:#45201f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a2b;--grid:#1c2b44;--card:#17243a;--ink:#e8eef8;--blue:#8ab0ff;--ok:#7fdca5;--okbg:#14382a;--no:#ffa79f;--nobg:#45201f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;margin:0 0 4px;color:var(--blue)}
+section{background:var(--card);border:2px solid var(--grid);border-radius:10px;padding:16px;margin:16px 0}
+select{font:inherit;width:100%;padding:8px;margin-bottom:12px;background:var(--card);color:var(--ink);border:2px solid var(--grid);border-radius:8px}
+h2{font-size:1rem;margin:0 0 8px}
+p{margin:0 0 10px}
+button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:2px solid var(--grid);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue)}
+button:disabled{cursor:default}
+.ok{background:var(--okbg);border-color:var(--ok)}
+.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin:10px 0 0;font-weight:600}
+.fb span{display:block;font-weight:400;white-space:pre-line;margin-top:6px;border-left:4px solid var(--blue);padding-left:10px}
+#skor{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border:2px solid var(--blue);border-radius:8px;padding:8px 12px;font-weight:700}
+#ulang{text-align:center;background:var(--card)}
+button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);font-weight:600}
+.pil{display:flex;gap:8px;margin-bottom:12px}
+</style></head><body><main>
+<h1>Latihan TO Matematika Kelas 1–9</h1>
+<p>Tiap paket 20 soal dengan bentuk yang beragam, lengkap dengan langkah hitungnya.</p>
+<select id="topik" aria-label="Pilih kelas"><option value="0">TO campuran kelas 1–9</option><option value="1">Kelas 1 SD</option><option value="2">Kelas 2 SD</option><option value="3">Kelas 3 SD</option><option value="4">Kelas 4 SD</option><option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option><option value="7">Kelas 7 SMP</option><option value="8">Kelas 8 SMP</option><option value="9">Kelas 9 SMP</option><option value="t6">Latihan TKA SD (kelas 6)</option><option value="t9">Latihan TKA SMP (kelas 9)</option></select>
+<div id="skor" aria-live="polite"></div>
+<div id="soal"></div>
+<button id="ulang">Buat 20 soal baru</button>
+</main>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],N=v=>v.toLocaleString("id-ID"),fpb=(a,b)=>b?fpb(b,a%b):a,fr=(a,b)=>`${a/fpb(a,b)}/${b/fpb(a,b)}`;
+// hasil: [soal, jawaban, salah1, salah2, salah3, pembahasan]
+function A(q,k,c,p,u="",pre=""){const f=v=>pre+N(v)+u,s=new Set();for(const v of c)if(v!==k&&(k<0||v>0))s.add(v);for(let d=1;s.size<3;d++)s.add(k+d);return[q,f(k),...[...s].slice(0,3).map(f),p]}
+function S(q,k,c,p){const s=new Set(c.filter(v=>v!==k));for(let d=2;s.size<3;d++)s.add(fr(1,d+6));return[q,k,...[...s].slice(0,3),p]}
+const data=n=>Array.from({length:n},()=>R(3,20));
+const G={
+"Bilangan":[
+()=>{const a=R(5,30),b=R(3,12),c=R(3,9),d=R(2,6),e=R(2,9),k=-a+b*c-e;return A(`Hasil dari −${a} + ${b} × ${c} − ${e*d} : ${d} adalah …`,k,[(b-a)*c-e,-a-b*c-e,k+2*e],`Konsep: urutan operasi hitung. Perkalian dan pembagian didahulukan.\n1) ${b} × ${c} = ${b*c}\n2) ${e*d} : ${d} = ${e}\n3) −${a} + ${b*c} − ${e} = ${N(k)}`)},
+()=>{const x=P([2,3,5]),a=R(2,4),b=R(2,4),c=R(1,a+b-2),n=a+b-c;return A(`Hasil dari ${x}^${a} × ${x}^${b} : ${x}^${c} adalah …`,x**n,[x**(n+1),x**(n-1),x*n],`Konsep: sifat eksponen. Pada basis yang sama, perkalian berarti pangkat dijumlahkan, pembagian berarti pangkat dikurangkan.\n1) Pangkat: ${a} + ${b} − ${c} = ${n}\n2) ${x}^${n} = ${x**n}`)},
+()=>{const a=R(2,9),b=P([2,3,5,6,7,10]);return S(`Bentuk sederhana √${a*a*b} adalah …`,`${a}√${b}`,[`${b}√${a}`,`${a+1}√${b}`,`${a*a}√${b}`],`Konsep: √(a × b) = √a × √b.\n1) Uraikan dengan faktor kuadrat: ${a*a*b} = ${a*a} × ${b}\n2) √${a*a} × √${b} = ${a}√${b}`)},
+()=>{const h=R(5,60)*10000,d=P([10,15,20,25,30,40]),k=h*(100-d)/100;return A(`Harga barang Rp${N(h)} didiskon ${d}%. Harga yang dibayar …`,k,[h*d/100,h-d*1000,h*(100+d)/100],`Konsep: diskon adalah potongan harga dalam persen.\n1) Diskon = ${d}/100 × ${N(h)} = Rp${N(h*d/100)}\n2) Harga bayar = ${N(h)} − ${N(h*d/100)} = Rp${N(k)}`,"","Rp")},
+()=>{const a=R(4,20),b=a+R(1,15),g=fpb(a,b),k=a*b/g;return A(`Lampu A menyala tiap ${a} detik, lampu B tiap ${b} detik. Keduanya menyala bersama lagi setelah …`,k,[g,a+b,k*2],`Konsep: kejadian berulang bersamaan ditentukan dengan KPK (Kelipatan Persekutuan Terkecil).\n1) FPB ${a} dan ${b} = ${g}\n2) KPK = (${a} × ${b}) : ${g} = ${k}`," detik")},
+()=>{const g=R(3,15),x=R(2,7),y=x+1;return A(`${g*x} apel dan ${g*y} jeruk dibagi sama rata. Jumlah bingkisan terbanyak …`,g,[g*x,x+y,g*2],`Konsep: pembagian sama rata dengan jumlah terbanyak ditentukan dengan FPB (Faktor Persekutuan Terbesar).\n1) ${g*x} = ${g} × ${x}\n2) ${g*y} = ${g} × ${y}\n3) FPB = ${g}`)},
+()=>{const a=R(2,6),b=a+R(1,4),n=R(3,15);return A(`Perbandingan uang Ani dan Budi ${a} : ${b}. Jika uang Ani Rp${N(a*n*1000)}, uang Budi …`,b*n*1000,[a*n*1000+1000*b,(a+b)*n*1000,(b-a)*n*1000],`Konsep: perbandingan senilai.\n1) Nilai satu bagian = ${N(a*n*1000)} : ${a} = ${N(n*1000)}\n2) Uang Budi = ${b} × ${N(n*1000)} = Rp${N(b*n*1000)}`,"","Rp")}],
+"Aljabar":[
+()=>{const a=R(2,9),x=R(2,20),b=R(1,30);return A(`Jika ${a}x − ${b} = ${a*x-b}, nilai x adalah …`,x,[x+1,a*x,x+b],`Konsep: kedua ruas persamaan diberi operasi yang sama.\n1) Tambahkan ${b}: ${a}x = ${a*x}\n2) Bagi dengan ${a}: x = ${x}\nPembuktian: ${a} × ${x} − ${b} = ${a*x-b}`)},
+()=>{const a=R(5,12),b=R(2,9),c=R(1,4),d=R(2,9);return S(`Bentuk sederhana ${a}p + ${b}q − ${c}p + ${d}q adalah …`,`${a-c}p + ${b+d}q`,[`${a+c}p + ${b+d}q`,`${a-c}p + ${Math.abs(b-d)}q`,`${a-c+b+d}pq`],`Konsep: hanya suku sejenis (variabel sama) yang dapat dioperasikan.\n1) Suku p: ${a}p − ${c}p = ${a-c}p\n2) Suku q: ${b}q + ${d}q = ${b+d}q`)},
+()=>{const a=R(1,20),b=R(2,9),n=R(8,30),k=a+(n-1)*b;return A(`Suku ke-${n} barisan ${a}, ${a+b}, ${a+2*b}, … adalah …`,k,[k+b,k-b,n*b],`Konsep: barisan aritmetika, Uₙ = a + (n − 1)b.\n1) Suku pertama a = ${a}, beda b = ${b}\n2) Uₙ = ${a} + ${n-1} × ${b} = ${k}`)},
+()=>{const a=R(1,9),b=R(2,8),n=P([6,8,10,12,20]),k=n/2*(2*a+(n-1)*b);return A(`Jumlah ${n} suku pertama ${a} + ${a+b} + ${a+2*b} + … adalah …`,k,[a+(n-1)*b,k+n,k-b],`Konsep: deret aritmetika, Sₙ = n/2 × (2a + (n − 1)b).\n1) a = ${a}, b = ${b}, n = ${n}\n2) Sₙ = ${n/2} × (${2*a} + ${(n-1)*b}) = ${k}`)},
+()=>{const a=R(2,5),c=R(1,15),x=R(2,8),k=a*x*x-c;return A(`Jika f(x) = ${a}x² − ${c}, nilai f(−${x}) adalah …`,k,[-a*x*x-c,a*2*x-c,k+2*c],`Konsep: substitusi nilai x ke dalam fungsi.\n1) (−${x})² = ${x*x}, karena kuadrat bilangan negatif bernilai positif\n2) f(−${x}) = ${a} × ${x*x} − ${c} = ${N(k)}`)},
+()=>{const y=R(1,12),x=y+R(1,10);return A(`Diketahui x + y = ${x+y} dan x − y = ${x-y}. Nilai x × y adalah …`,x*y,[x*x,(x+y)*(x-y),x*y+x],`Konsep: sistem persamaan linear, metode eliminasi.\n1) Jumlahkan kedua persamaan: 2x = ${2*x}, maka x = ${x}\n2) Substitusi: y = ${x+y} − ${x} = ${y}\n3) x × y = ${x*y}`)},
+()=>{const m=R(2,9),x=R(1,6),y=R(1,9),d=R(2,6);return A(`Gradien garis melalui (${x}, ${y}) dan (${x+d}, ${y+m*d}) adalah …`,m,[-m,m*d,m+1],`Konsep: gradien adalah kemiringan garis, m = (y₂ − y₁)/(x₂ − x₁).\n1) y₂ − y₁ = ${m*d}\n2) x₂ − x₁ = ${d}\n3) m = ${m*d}/${d} = ${m}`)}],
+"Geometri":[
+()=>{const r=7*R(1,10),k=22*r*r/7;return A(`Luas lingkaran berjari-jari ${r} cm (π = 22/7) adalah …`,k,[44*r/7,k/2,k*2],`Rumus luas lingkaran: L = πr².\n1) L = 22/7 × ${r} × ${r}\n2) Sederhanakan ${r} : 7 = ${r/7}\n3) L = 22 × ${r/7} × ${r} = ${k} cm²`," cm²")},
+()=>{const r=7*R(1,15),k=44*r/7;return A(`Keliling lingkaran berjari-jari ${r} cm (π = 22/7) adalah …`,k,[k/2,22*r*r/7,k*2],`Rumus keliling lingkaran: K = 2πr.\n1) Sederhanakan ${r} : 7 = ${r/7}\n2) K = 2 × 22 × ${r/7} = ${k} cm`," cm")},
+()=>{const t=P([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),m=R(1,6),[a,b,c]=t.map(v=>v*m);return A(`Segitiga siku-siku bersisi siku ${a} cm dan ${b} cm. Sisi miringnya …`,c,[a+b,c+m,c-m],`Konsep: teorema Pythagoras, c² = a² + b².\n1) c² = ${a*a} + ${b*b} = ${c*c}\n2) c = √${c*c} = ${c} cm`," cm")},
+()=>{const p=R(5,20),l=R(3,12),t=R(2,10),k=p*l*t;return A(`Volume balok ${p} cm × ${l} cm × ${t} cm adalah …`,k,[2*(p*l+p*t+l*t),p*l+t,k/2],`Rumus volume balok: V = p × l × t.\n1) Luas alas = ${p} × ${l} = ${p*l}\n2) V = ${p*l} × ${t} = ${k} cm³`," cm³")},
+()=>{const r=7*R(1,4),t=R(5,20),k=22*r*r*t/7;return A(`Volume tabung berjari-jari ${r} cm, tinggi ${t} cm (π = 22/7) …`,k,[44*r*t/7,k/3,k*2],`Rumus volume tabung: V = πr²t (luas alas × tinggi).\n1) Luas alas = 22/7 × ${r*r} = ${22*r*r/7}\n2) V = ${22*r*r/7} × ${t} = ${k} cm³`," cm³")},
+()=>{const a=2*R(2,15),t=R(3,20),k=a*t/2;return A(`Luas segitiga beralas ${a} cm dan tinggi ${t} cm …`,k,[a*t,a+t,k+a],`Rumus luas segitiga: L = ½ × alas × tinggi.\n1) L = ½ × ${a} × ${t} = ${k} cm²`," cm²")},
+()=>{const a=R(15,165),s=P([[180,"berpelurus"],[90,"berpenyiku"]]),x=s[0]==90?R(10,80):a;return A(`Dua sudut saling ${s[1]}. Salah satunya ${x}°. Sudut lainnya …`,s[0]-x,[360-x,x,s[0]-x+10],`Konsep: sudut berpelurus berjumlah 180°, sudut berpenyiku berjumlah 90°.\n1) Sudut lain = ${s[0]}° − ${x}° = ${s[0]-x}°`,"°")},
+()=>{const x=R(1,12),y=R(13,25),sx=P([true,false]);return S(`Bayangan titik (${x}, ${y}) oleh pencerminan terhadap sumbu ${sx?"x":"y"} adalah …`,sx?`(${x}, −${y})`:`(−${x}, ${y})`,[sx?`(−${x}, ${y})`:`(${x}, −${y})`,`(−${x}, −${y})`,`(${y}, ${x})`],`Konsep: pencerminan terhadap sumbu ${sx?"x mempertahankan nilai x dan mengubah tanda y":"y mempertahankan nilai y dan mengubah tanda x"}.\n1) Titik (${x}, ${y}) menjadi ${sx?`(${x}, −${y})`:`(−${x}, ${y})`}`)}],
+"Data & Peluang":[
+()=>{const n=R(5,7),d=data(n-1),s=d.reduce((a,b)=>a+b),m=Math.ceil(s/(n-1))+R(0,3);d.push(m*n-s);if(d[n-1]<0)d[n-1]+=n*10;const k=d.reduce((a,b)=>a+b)/n;return A(`Rata-rata dari ${d.join(", ")} adalah …`,k,[k+1,k-1,k+2],`Konsep: rata-rata (mean) = jumlah data : banyak data.\n1) Jumlah data = ${k*n}\n2) Rata-rata = ${k*n} : ${n} = ${k}`)},
+()=>{const d=data(P([5,7])),s=[...d].sort((a,b)=>a-b),k=s[(d.length-1)/2];return A(`Median dari ${d.join(", ")} adalah …`,k,[d[(d.length-1)/2],s[0],k+1],`Konsep: median adalah nilai tengah data terurut.\n1) Urutan: ${s.join(", ")}\n2) Data ke-${(d.length+1)/2} adalah ${k}`)},
+()=>{const m=R(2,9),o=[m+1,m+2,m+4,m+7],d=[m,m,m,...o].sort(()=>Math.random()-.5);return A(`Modus dari ${d.join(", ")} adalah …`,m,[m+1,m+4,3],`Konsep: modus adalah data dengan frekuensi tertinggi.\n1) Nilai ${m} muncul 3 kali, paling banyak`)},
+()=>{const d=data(6),k=Math.max(...d)-Math.min(...d);return A(`Jangkauan dari ${d.join(", ")} adalah …`,k,[Math.max(...d),k+2,k+1],`Konsep: jangkauan = data terbesar − data terkecil.\n1) ${Math.max(...d)} − ${Math.min(...d)} = ${k}`)},
+()=>{const m=R(2,12),b=R(2,12),h=R(2,12),n=m+b+h;return S(`Kotak berisi ${m} bola merah, ${b} biru, ${h} hijau. Peluang terambil bola merah …`,fr(m,n),[fr(b,n),fr(h,n),fr(m,b+h),fr(b+h,n)],`Konsep: peluang = banyak kejadian diharapkan : banyak seluruh kemungkinan.\n1) Seluruh bola = ${n}\n2) Bola merah = ${m}\n3) Peluang = ${fr(m,n)}`)},
+()=>{const n=R(4,20),r=R(65,80),b=r+R(1,3),k=(n+1)*b-n*r;return A(`Rata-rata nilai ${n} siswa ${r}. Setelah 1 siswa bergabung menjadi ${b}. Nilai siswa baru …`,k,[b+1,b,k+n],`Konsep: jumlah nilai = rata-rata × banyak siswa.\n1) Jumlah awal = ${n*r}\n2) Jumlah akhir = ${(n+1)*b}\n3) Nilai siswa baru = ${(n+1)*b} − ${n*r} = ${k}`)}]};
+const{Bilangan:B,Aljabar:L,Geometri:E,"Data & Peluang":D}=G;
+const tb=(m,o,u="")=>()=>{let a=R(...m),b=R(...m);if(o=="−"&&b>a)[a,b]=[b,a];const k=o=="+"?a+b:o=="−"?a-b:a*b;return A(`Hasil dari ${a} ${o} ${b} adalah …`,k,[k+1,k-1,k+10],`Operasi hitung bilangan cacah.\n1) Kerjakan menurut nilai tempat (satuan, puluhan, ratusan)\n2) ${a} ${o} ${b} = ${k}`,u)};
+const bg=m=>()=>{const b=R(2,m),k=R(2,m*2);return A(`Hasil dari ${b*k} : ${b} adalah …`,k,[k+1,k-1,k+b],`Konsep: pembagian adalah kebalikan perkalian.\n1) Karena ${b} × ${k} = ${b*k}, maka hasilnya ${k}`)};
+const K={
+1:[tb([1,10],"+"),tb([1,20],"−"),
+()=>{const s=new Set;while(s.size<4)s.add(R(1,99));const v=[...s],k=Math.max(...v);return A(`Bilangan terbesar dari ${v.join(", ")} adalah …`,k,v,`Bandingkan nilai tempat mulai dari yang terbesar (puluhan, lalu satuan). Bilangan terbesar adalah ${k}.`)},
+()=>{const a=R(1,9),b=R(1,9);return A(`Ibu punya ${a} kue, lalu membeli ${b} lagi. Jumlah kue ibu …`,a+b,[a+b+1,a+b-1,a+b+2],`Konsep: penjumlahan berarti menggabungkan.\n1) ${a} + ${b} = ${a+b}`)}],
+2:[tb([100,499],"+"),tb([50,500],"−"),tb([2,5],"×"),bg(5),
+()=>{const a=R(1,9)*500,b=10000;return A(`Budi membayar Rp${N(b)} untuk barang Rp${N(a)}. Kembaliannya …`,b-a,[b-a+500,b-a-500,a+b],`Konsep: kembalian = uang dibayar − harga barang.\n1) ${N(b)} − ${N(a)} = Rp${N(b-a)}`,"","Rp")}],
+3:[tb([11,99],"×"),bg(10),tb([1000,4999],"+"),
+()=>{const s=R(3,30);return A(`Keliling persegi bersisi ${s} cm …`,4*s,[s*s,2*s,4*s+4],`Rumus keliling persegi: K = 4 × sisi.\n1) K = 4 × ${s} = ${4*s} cm`," cm")},
+()=>{const j=R(2,9),m=R(5,55);return A(`${j} jam ${m} menit sama dengan …`,j*60+m,[j*100+m,j*60,j+m],`Konsep konversi waktu: 1 jam = 60 menit.\n1) ${j} × 60 = ${j*60}\n2) ${j*60} + ${m} = ${j*60+m} menit`," menit")}],
+4:[B[4],B[5],
+()=>{const p=R(6,30),l=R(2,p-1);return A(`Luas persegi panjang ${p} cm × ${l} cm …`,p*l,[2*(p+l),p+l,p*l+p],`Rumus luas persegi panjang: L = p × l.\n1) L = ${p} × ${l} = ${p*l} cm²`," cm²")},
+()=>{const n=R(5,12),a=R(1,n-2),b=R(1,n-1-a);return S(`${a}/${n} + ${b}/${n} = …`,fr(a+b,n),[fr(a+b,2*n),fr(a+b+1,n),fr(a*b,n+1)],`Konsep: jika penyebut sama, jumlahkan pembilang saja.\n1) (${a} + ${b})/${n} = ${a+b}/${n}\n2) Bentuk paling sederhana: ${fr(a+b,n)}`)},
+()=>{const v=R(11,99)*100+R(1,99),k=Math.round(v/100)*100;return A(`${N(v)} dibulatkan ke ratusan terdekat …`,k,[k+100,k-100,Math.round(v/10)*10],`Aturan pembulatan ke ratusan: perhatikan angka puluhan.\n1) Angka puluhan ${Math.floor(v/10)%10} (5 atau lebih dibulatkan ke atas)\n2) Hasil: ${N(k)}`)}],
+5:[E[3],
+()=>{const v=R(4,16)*5,t=R(2,6);return A(`Mobil menempuh ${v*t} km dalam ${t} jam. Kecepatannya …`,v,[v*t*t,v+t,v-5],`Rumus kecepatan: v = jarak : waktu.\n1) v = ${v*t} : ${t} = ${v} km/jam`," km/jam")},
+()=>{const s=P([100000,200000,500000]),c=R(2,15),k=c*s/100000;return A(`Skala peta 1 : ${N(s)}. Jarak pada peta ${c} cm, jarak sebenarnya …`,k,[k*10,c+k,k+1],`Konsep: jarak sebenarnya = jarak pada peta × penyebut skala.\n1) ${c} × ${N(s)} = ${N(c*s)} cm\n2) Konversi (1 km = 100.000 cm): ${N(k)} km`," km")},
+()=>{const a=R(11,99),b=R(11,99),k=(a+b)/10;return A(`${N(a/10)} + ${N(b/10)} = …`,k,[k+1,(a+b)/100,k+.1*2],`Konsep: sejajarkan tanda koma sesuai nilai tempat.\n1) ${N(a/10)} + ${N(b/10)} = ${N(k)}`)}],
+6:[E[1],D[0],D[1],D[2],
+()=>{const a=R(5,30),b=R(31,60);return A(`Hasil dari ${a} − ${b} adalah …`,a-b,[b-a,-a-b,a-b-1],`Konsep: jika pengurang lebih besar, hasilnya negatif.\n1) ${a} − ${b} = −(${b} − ${a}) = −${b-a}`)},
+()=>{const q=R(3,20),t=R(4,30);return A(`Debit ${q} liter/menit. Volume air setelah ${t} menit …`,q*t,[q+t,q*t+q,q*t/2],`Konsep: volume = debit × waktu.\n1) V = ${q} × ${t} = ${q*t} liter`," liter")}],
+7:[B[0],B[3],B[6],L[0],L[1],E[6],D[3],
+()=>{const m=R(1,9)*1000000,b=P([6,12]),t=R(3,4),k=m*b/100*t/12;return A(`Tabungan Rp${N(m)}, bunga tunggal ${b}% per tahun. Bunga selama ${t*3} bulan …`,k*3,[k*12,m*b/100,k],`Konsep: bunga tunggal = modal × persentase × lama (tahun).\n1) Bunga setahun = Rp${N(m*b/100)}\n2) Lama = ${t*3}/12 tahun\n3) Bunga = Rp${N(k*3)}`,"","Rp")},
+()=>{const x=R(10,20),y=R(10,20),z=R(2,8);return A(`${x} siswa suka bola, ${y} suka voli, ${z} suka keduanya. Jumlah siswa yang suka minimal satu …`,x+y-z,[x+y,x+y+z,x+y-2*z],`Konsep himpunan: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).\n1) ${x} + ${y} − ${z} = ${x+y-z}\nIrisan dikurangi agar tidak terhitung dua kali.`)}],
+8:[L[2],L[3],L[4],L[5],L[6],E[2],E[0],D[4],
+()=>{const s=3*R(2,8),t=R(4,20),k=s*s*t/3;return A(`Volume limas alas persegi sisi ${s} cm, tinggi ${t} cm …`,k,[s*s*t,k*2,s*t],`Rumus volume limas: V = ⅓ × luas alas × tinggi.\n1) Luas alas = ${s*s}\n2) V = ⅓ × ${s*s} × ${t} = ${k} cm³`," cm³")}],
+9:[B[1],B[2],E[4],E[7],D[5],
+()=>{const a=R(1,9),b=a+R(1,8);return S(`Akar-akar x² − ${a+b}x + ${a*b} = 0 adalah …`,`${a} dan ${b}`,[`−${a} dan −${b}`,`${a+1} dan ${b-1}`,`1 dan ${a*b+1}`],`Konsep: metode pemfaktoran persamaan kuadrat.\n1) Cari dua bilangan: hasil kali ${a*b}, jumlah ${a+b}, yaitu ${a} dan ${b}\n2) (x − ${a})(x − ${b}) = 0, maka x = ${a} atau x = ${b}`)},
+()=>{const r=7*R(1,3),t=3*R(2,8),k=22*r*r*t/21;return A(`Volume kerucut r = ${r} cm, t = ${t} cm (π = 22/7) …`,k,[k*3,k*2,k/2],`Rumus volume kerucut: V = ⅓πr²t.\n1) Luas alas = ${22*r*r/7}\n2) V = ${22*r*r/7} × ${t/3} = ${k} cm³`," cm³")},
+()=>{const a=R(1,6),r=R(2,3),n=R(4,7),k=a*r**(n-1);return A(`Suku ke-${n} barisan ${a}, ${a*r}, ${a*r*r}, … …`,k,[a*r**n,a*r**(n-2),a+(n-1)*r],`Konsep: barisan geometri, Uₙ = a × rⁿ⁻¹.\n1) a = ${a}, rasio r = ${r}\n2) Uₙ = ${a} × ${r**(n-1)} = ${k}`)},
+()=>{const x=R(1,9),y=R(1,9),a=R(1,9),b=R(1,9);return S(`Titik (${x}, ${y}) ditranslasi (${a}, ${b}). Bayangannya …`,`(${x+a}, ${y+b})`,[`(${x-a}, ${y-b})`,`(${x+b}, ${y+a+1})`,`(${x*a}, ${y*b})`],`Konsep: translasi adalah pergeseran, (x + a, y + b).\n1) x' = ${x} + ${a} = ${x+a}\n2) y' = ${y} + ${b} = ${y+b}`)}]};
+const O=(k,f)=>K[k].push(f),nm=()=>P(["Sinta","Dimas","Rara","Bayu","Nisa","Togar"]);
+O(1,()=>{const a=R(6,15),b=R(1,5);return A(`${nm()} punya ${a} balon, ${b} pecah. Sisa balonnya …`,a-b,[a+b,a-b+1,a-b+2],`1) Balon pecah berarti jumlahnya berkurang\n2) ${a} − ${b} = ${a-b}`)});
+O(1,()=>{const a=R(2,9),b=R(2,9);return A(`… + ${a} = ${a+b}. Angka yang hilang …`,b,[a+b,b+1,b-1],`1) Gunakan operasi kebalikan, yaitu pengurangan\n2) ${a+b} − ${a} = ${b}`)});
+for(const g of[2,3])O(g,()=>{const a=R(3,9),b=R(3,9),c=R(2,9);return A(`Ada ${a} kotak berisi ${b} pensil, lalu ${c} pensil diambil. Sisanya …`,a*b-c,[a*b+c,a+b-c,a*b],`1) Jumlah seluruh pensil: ${a} × ${b} = ${a*b}\n2) Sisa pensil: ${a*b} − ${c} = ${a*b-c}`)});
+for(const g of[4,5])O(g,()=>{const l=R(3,12),p=l+R(2,10);return A(`Keliling persegi panjang ${2*(p+l)} cm dan lebarnya ${l} cm. Panjangnya …`,p,[2*(p+l)-l,p+l,p+2],`1) Karena K = 2(p + l), maka p + l = ${2*(p+l)} : 2 = ${p+l}\n2) Panjang = ${p+l} − ${l} = ${p} cm`,` cm`)});
+for(const g of[5,6,7])O(g,()=>{const t=R(2,9)*20,d=P([20,25,40,60,75]),k=t*d/100;return A(`Dari ${t} siswa, ${d}% ikut pramuka. Yang TIDAK ikut …`,t-k,[k,t-d,t-k+5],`1) Banyak peserta pramuka: ${d}/100 × ${t} = ${k}\n2) Tidak ikut: ${t} − ${k} = ${t-k}\nJadi, yang dihitung adalah siswa di luar peserta.`,` siswa`)});
+for(const g of[6,7,8])O(g,()=>{const p=R(2,6),h=R(3,9),q=p*R(2,4);return A(`${p} pekerja selesai dalam ${h*q/p} hari. Jika ada ${q} pekerja, waktunya …`,h,[h*q/p*q/p,h+q-p,h+1],`1) Konsep perbandingan berbalik nilai: pekerja bertambah, waktu berkurang\n2) Total beban kerja: ${p} × ${h*q/p} = ${h*q}\n3) ${h*q} : ${q} = ${h} hari`,` hari`)});
+for(const g of[7,8,9])O(g,()=>{const x=R(3,15),a=R(2,6),b=R(2,20);return A(`${nm()} memikirkan bilangan, dikali ${a} lalu ditambah ${b}, hasilnya ${a*x+b}. Bilangan itu …`,x,[a*x,x+b,x+1],`1) Misalkan bilangan itu x: ${a}x + ${b} = ${a*x+b}\n2) ${a}x = ${a*x}\n3) x = ${x}`)});
+O(1,()=>{const a=R(1,9),d=P([2,5,10]);return A(`Lanjutkan: ${a}, ${a+d}, ${a+2*d}, …`,a+3*d,[a+2*d+1,a+4*d,a+3*d+1],`Setiap langkah bertambah ${d}: ${a+2*d} + ${d} = ${a+3*d}`)});
+O(1,()=>{const a=R(10,50);return A(`Bilangan tepat sebelum ${a} adalah …`,a-1,[a+1,a-2,a+10],`Sebelum berarti dikurangi 1: ${a} − 1 = ${a-1}`)});
+O(1,()=>{const p=R(1,5),s=R(1,9);return A(`${p} puluhan dan ${s} satuan sama dengan …`,p*10+s,[p+s,s*10+p+1,p*10+s+10],`${p} × 10 + ${s} = ${p*10+s}`)});
+O(1,()=>{const a=R(1,9);return A(`${a} ekor ayam memiliki … kaki.`,a*2,[a,a*4,a*2+1],`Setiap ayam punya 2 kaki: ${a} × 2 = ${a*2}`)});
+const antre={};
+function ambil(g){if(!(antre[g]||[]).length)antre[g]=[...K[g],...(K[g-1]||[])].sort(()=>Math.random()-.5);return antre[g].pop()}
+const nama=k=>k<7?`Kelas ${k} SD`:`Kelas ${k} SMP`;
+const $=id=>document.getElementById(id),lama=new Set();let total=0;
+function mulai(){
+let benar=0,jawab=0;const box=$("soal"),J=20;box.textContent="";
+const skor=()=>$("skor").textContent=`Benar ${benar} dari ${jawab} dijawab`+(jawab==J?`. Selesai! Nilai: ${benar*5}`:"");
+for(let i=0;i<J;i++){
+const g=+$("topik").value||1+Math.floor(i*9/J),t=nama(g);let x,n=0;do{x=ambil(g)()}while(lama.has(x[0])&&++n<50);lama.add(x[0]);
+const[q,k,a,b,c,p]=x,s=document.createElement("section");
+s.innerHTML=`<h2>Soal ${i+1}, ${t}</h2><p>${q.replace(/\^(\d+)/g,"<sup>$1</sup>")}</p>`;
+const fb=document.createElement("p");fb.className="fb";
+const tombol=[k,a,b,c].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(([,v])=>{const e=document.createElement("button");e.textContent=v;
+e.onclick=()=>{jawab++;if(v===k){benar++;fb.textContent="✅ Benar. "}else{e.classList.add("no");fb.textContent=`❌ Salah. Jawabannya ${k}. `}
+fb.innerHTML+="<span>Penyelesaian:\n"+p.replace(/\^(\d+)/g,"<sup>$1</sup>")+"\nJadi, jawabannya adalah "+k+".</span>";tombol.forEach(z=>{z.disabled=true;if(z.textContent===k)z.classList.add("ok")});skor()};
+s.append(e);return e});
+s.append(fb);box.append(s)}
+skor()}
+// p: opsi pertama benar. m dan k: [pernyataan, benar?]
+const T={t6:[
+["p","Ada 6 jeriken susu, masing-masing 2½ liter. Semua susu dituang ke botol ¼ liter. Banyak botol yang terisi …",["60","15","30","24"],"1) Volume susu = 6 × 2½ = 15 liter\n2) Banyak botol = 15 : ¼ = 15 × 4 = 60"],
+["p","Ani les renang tiap 6 hari dan les musik tiap 8 hari. Hari ini keduanya bersamaan. Keduanya bersamaan lagi setelah …",["24 hari","14 hari","48 hari","12 hari"],"Gunakan KPK.\n1) 6 = 2 × 3 dan 8 = 2³\n2) KPK = 2³ × 3 = 24"],
+["m","Persegi panjang berukuran 12 cm × 8 cm.",[["Kelilingnya 40 cm",1],["Luasnya 96 cm²",1],["Luasnya 40 cm²",0],["Kelilingnya sama dengan keliling persegi bersisi 10 cm",1]],"1) K = 2 × (12 + 8) = 40 cm\n2) L = 12 × 8 = 96 cm²\n3) Keliling persegi = 4 × 10 = 40 cm"],
+["k","Nilai enam siswa: 6, 7, 8, 8, 9, 10.",[["Rata-ratanya 8",1],["Modusnya 8",1],["Mediannya 9",0],["Jangkauannya 4",1]],"1) Rata-rata = 48 : 6 = 8\n2) Modus = 8 (muncul dua kali)\n3) Median = (8 + 8) : 2 = 8\n4) Jangkauan = 10 − 6 = 4"],
+["p","Bak berbentuk kubus dengan sisi 50 cm diisi penuh. Volume airnya …",["125 liter","150 liter","1.250 liter","12,5 liter"],"1) V = 50 × 50 × 50 = 125.000 cm³\n2) 1 liter = 1.000 cm³, jadi 125 liter"],
+["k","Tentukan benar atau salah.",[["¾ = 0,75",1],["40% = ⅖",1],["0,6 lebih besar dari ⅔",0]],"1) 3 : 4 = 0,75\n2) 40/100 = 2/5\n3) ⅔ ≈ 0,67, lebih besar dari 0,6"],
+["m","Pilih semua bilangan yang habis dibagi 3 dan 4.",[["24",1],["36",1],["18",0],["40",0]],"Bilangan tersebut harus kelipatan KPK dari 3 dan 4, yaitu 12: 24 dan 36."],
+["p","Perhatikan pola: 2, 5, 10, 17, 26, … Bilangan berikutnya …",["37","35","36","40"],"Selisihnya 3, 5, 7, 9, lalu 11. Jadi 26 + 11 = 37."],
+["p","Rani berangkat pukul 06.45 dan berjalan 35 menit. Ia tiba pukul …",["07.20","07.10","07.80","07.25"],"15 menit menuju pukul 07.00, sisa 20 menit, jadi 07.20."],
+["p","Uang Rp50.000 dibelikan 3 buku @Rp7.500 dan 1 pulpen Rp4.000. Kembaliannya …",["Rp23.500","Rp26.500","Rp38.500","Rp24.500"],"1) Belanja = 22.500 + 4.000 = 26.500\n2) Kembalian = 50.000 − 26.500 = 23.500"],
+["m","Pilih semua sifat persegi.",[["Keempat sisinya sama panjang",1],["Keempat sudutnya siku-siku",1],["Hanya punya 1 simetri lipat",0],["Kedua diagonalnya sama panjang",1]],"Persegi memiliki 4 simetri lipat, bukan 1."],
+["k","Penjualan buah: apel 20 kg, jeruk 35 kg, mangga 15 kg, pisang 30 kg.",[["Jeruk paling banyak terjual",1],["Total penjualan 100 kg",1],["Selisih jeruk dan mangga 25 kg",0],["Apel dan mangga lebih banyak daripada pisang",1]],"Selisih = 35 − 15 = 20 kg. Apel + mangga = 35 kg."],
+["p","Sudut terkecil jarum jam pada pukul 04.00 adalah …",["120°","90°","40°","150°"],"Satu angka jam = 30°. Jadi 4 × 30° = 120°."],
+["p","Skala peta 1 : 200.000. Jarak pada peta 6 cm. Jarak sebenarnya …",["12 km","1,2 km","120 km","3 km"],"6 × 200.000 = 1.200.000 cm = 12 km."],
+["m","Pilih semua bilangan prima.",[["11",1],["21",0],["29",1],["39",0]],"Bilangan prima hanya punya dua faktor. 21 = 3 × 7 dan 39 = 3 × 13."],
+["p","Dari 40 permen, ⅗ dibagikan. Sisa permen …",["16","24","8","35"],"Dibagikan ⅗ × 40 = 24, sisa 40 − 24 = 16."],
+["k","Bilangan bulat dan suhu.",[["Suhu −3°C naik 8°C menjadi 5°C",1],["−7 lebih besar dari −2",0],["Selisih −4 dan 6 adalah 10",1]],"Pada garis bilangan, −7 berada di kiri −2, jadi lebih kecil."],
+["p","Taman persegi bersisi 10 m memiliki kolam 4 m × 3 m. Luas taman di luar kolam …",["88 m²","100 m²","112 m²","72 m²"],"100 − 12 = 88 m²."],
+["p","Keran mengalirkan 120 liter dalam 4 menit. Dalam 7 menit mengalir …",["210 liter","840 liter","123 liter","180 liter"],"Debit = 120 : 4 = 30 liter/menit. Volume = 30 × 7 = 210."],
+["m","Pilih kelipatan 6 di antara 20 dan 40.",[["24",1],["30",1],["32",0],["36",1]],"6 × 4 = 24, 6 × 5 = 30, 6 × 6 = 36."]],
+t9:[
+["p","Tarif awal ojek Rp8.000, ditambah Rp2.500 per km. Dina membayar Rp30.500. Jarak tempuhnya …",["9 km","12 km","15 km","8 km"],"1) Model: 8.000 + 2.500x = 30.500\n2) 2.500x = 22.500\n3) x = 9"],
+["m","Diketahui fungsi f(x) = 2x − 5.",[["f(4) = 3",1],["f(0) = −5",1],["Jika f(a) = 9, maka a = 7",1],["Gradien grafiknya −5",0]],"1) f(4) = 8 − 5 = 3\n2) f(0) = −5\n3) 2a − 5 = 9, maka a = 7\n4) Gradien adalah koefisien x, yaitu 2"],
+["k","Sebuah dadu dilempar sekali.",[["Peluang muncul angka genap ½",1],["Peluang muncul bilangan prima ⅓",0],["Peluang muncul angka lebih dari 4 adalah ⅓",1]],"1) Genap: 2, 4, 6, peluang 3/6\n2) Prima: 2, 3, 5, peluang 3/6\n3) Lebih dari 4: 5, 6, peluang 2/6"],
+["p","Tangga 13 m bersandar pada tembok. Jarak kaki tangga ke tembok 5 m. Tinggi ujung tangga …",["12 m","8 m","18 m","10 m"],"Teorema Pythagoras:\nt² = 13² − 5² = 169 − 25 = 144, maka t = 12"],
+["p","Harga 2 buku dan 3 pensil Rp19.000. Harga 1 buku dan 1 pensil Rp8.000. Harga 3 buku dan 2 pensil …",["Rp21.000","Rp19.000","Rp24.000","Rp16.000"],"1) 2b + 3p = 19.000 dan b + p = 8.000\n2) Eliminasi: p = 19.000 − 16.000 = 3.000, b = 5.000\n3) 3b + 2p = 21.000"],
+["m","Kubus memiliki panjang rusuk 6 cm.",[["Volumenya 216 cm³",1],["Luas permukaannya 216 cm²",1],["Diagonal sisinya 6√2 cm",1],["Diagonal ruangnya 6√2 cm",0]],"1) V = 6³ = 216\n2) L = 6 × 6² = 216\n3) Diagonal sisi = 6√2\n4) Diagonal ruang = 6√3"],
+["k","Rata-rata nilai 5 siswa 70. Seorang siswa bernilai 82 bergabung.",[["Jumlah nilai awal 350",1],["Jumlah nilai baru 422",0],["Rata-rata baru 72",1]],"1) Jumlah awal = 5 × 70 = 350\n2) Jumlah baru = 350 + 82 = 432\n3) Rata-rata = 432 : 6 = 72"],
+["p","Hasil dari √144 + ∛27 adalah …",["15","39","21","13"],"√144 = 12 dan ∛27 = 3, jumlahnya 15."],
+["p","Hasil dari (2x + 3)(x − 4) adalah …",["2x² − 5x − 12","2x² + 11x − 12","2x² − 12","2x² − 5x + 12"],"Sifat distributif: 2x² − 8x + 3x − 12 = 2x² − 5x − 12."],
+["m","Persamaan mana yang dipenuhi x = 4?",[["3x − 2 = 10",1],["2(x + 1) = 10",1],["x² = 8",0],["x/2 + 5 = 7",1]],"Substitusi x = 4. Pada x² diperoleh 16, bukan 8."],
+["p","Baris pertama gedung berisi 12 kursi, tiap baris berikutnya bertambah 3. Kursi di baris ke-10 …",["39","42","36","30"],"U₁₀ = 12 + 9 × 3 = 39."],
+["p","Jaket Rp200.000 didiskon 20%, lalu didiskon lagi 10%. Harga akhirnya …",["Rp144.000","Rp140.000","Rp160.000","Rp150.000"],"200.000 × 80% = 160.000, lalu × 90% = 144.000. Diskon bertingkat tidak dijumlahkan."],
+["k","Diketahui garis y = 3x + 2.",[["Gradiennya 3",1],["Melalui titik (1, 5)",1],["Memotong sumbu y di (0, 3)",0],["Sejajar dengan y = 3x − 1",1]],"Saat x = 0, y = 2. Garis sejajar memiliki gradien sama."],
+["p","Tongkat 2 m memiliki bayangan 3 m. Pada saat sama bayangan pohon 12 m. Tinggi pohon …",["8 m","18 m","11 m","6 m"],"Kesebangunan: t/12 = 2/3, maka t = 8."],
+["p","Luas juring bersudut 90° dengan jari-jari 14 cm (π = 22/7) …",["154 cm²","616 cm²","22 cm²","308 cm²"],"L = 90/360 × 22/7 × 14² = ¼ × 616 = 154."],
+["p","Median dari 4, 9, 6, 7, 10, 5 adalah …",["6,5","6","7","8"],"Urutan: 4, 5, 6, 7, 9, 10. Median = (6 + 7) : 2 = 6,5."],
+["m","Titik A(3, −2) ditransformasikan. Pilih yang benar.",[["Translasi (−1, 4) menghasilkan (2, 2)",1],["Cermin sumbu x menghasilkan (3, 2)",1],["Cermin sumbu y menghasilkan (−3, 2)",0],["Rotasi 180° di O menghasilkan (−3, 2)",1]],"Cermin sumbu y hanya mengubah tanda x: (−3, −2)."],
+["k","Kantong berisi 4 kelereng merah dan 6 biru, diambil satu.",[["Peluang merah ⅖",1],["Peluang biru ⅗",1],["Merah lebih mungkin terambil daripada biru",0]],"Merah 4/10 = ⅖, biru 6/10 = ⅗."],
+["p","6 mesin menyelesaikan pesanan dalam 8 jam. Dengan 4 mesin, waktunya …",["12 jam","6 jam","10 jam","16 jam"],"Berbalik nilai: 6 × 8 = 48, lalu 48 : 4 = 12."],
+["p","Bentuk baku dari 0,00045 adalah …",["4,5 × 10⁻⁴","45 × 10⁻⁴","4,5 × 10⁻³","4,5 × 10⁴"],"Koma digeser 4 tempat ke kanan, sehingga pangkatnya −4."]]};
+const acak=a=>[...a].sort(()=>Math.random()-.5);
+function tka(set){
+const box=$("soal"),J=T[set].length;box.textContent="";let benar=0,jawab=0;
+const skor=()=>$("skor").textContent=`Benar ${benar} dari ${jawab} dijawab`+(jawab==J?`. Selesai! Nilai: ${Math.round(benar/J*100)}`:"");
+const el=(tag,teks,induk)=>{const e=document.createElement(tag);e.textContent=teks;induk.append(e);return e};
+acak(T[set]).forEach(([jenis,q,o,p],i)=>{
+const s=el("section","",box);el("h2",`Soal ${i+1}, ${jenis=="p"?"pilih satu jawaban":jenis=="m"?"jawaban benar bisa lebih dari satu":"benar atau salah"}`,s);el("p",q,s);
+let cek,kirim;
+const selesai=(ok,kunci)=>{jawab++;if(ok)benar++;s.querySelectorAll("button").forEach(b=>b.disabled=true);const f=el("p",(ok?"✅ Benar.":"❌ Salah.")+" Kunci: "+kunci,s);f.className="fb";el("span","Penyelesaian:\n"+p,f);skor()};
+if(jenis=="p"){acak(o).forEach(v=>{const b=el("button",v,s);b.onclick=()=>{b.classList.add(v===o[0]?"ok":"no");selesai(v===o[0],o[0])}});return}
+if(jenis=="m"){const list=acak(o).map(([v,k])=>{const b=el("button",v,s);b.setAttribute("aria-pressed","false");b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true");return[b,!!k]});
+cek=()=>list.every(([b,k])=>(b.getAttribute("aria-pressed")=="true")==k)}
+else{const list=o.map(([v,k])=>{el("p",v,s);const d=el("div","",s);d.className="pil";let pilih=null;const bt=["Benar","Salah"].map((t,n)=>{const b=el("button",t,d);b.setAttribute("aria-pressed","false");b.onclick=()=>{pilih=n==0;bt.forEach(x=>x.setAttribute("aria-pressed",x===b))};return b});return()=>pilih===!!k});
+cek=()=>list.every(f=>f())}
+kirim=el("button","Periksa jawaban",s);kirim.onclick=()=>selesai(cek(),o.filter(x=>jenis=="k"||x[1]).map(x=>jenis=="k"?`${x[0]} (${x[1]?"Benar":"Salah"})`:x[0]).join("; "))});
+skor()}
+const baru=()=>{const v=$("topik").value;T[v]?tka(v):mulai();scrollTo(0,0)};
+$("ulang").onclick=$("topik").onchange=baru;
+mulai();
+</script></body></html>
